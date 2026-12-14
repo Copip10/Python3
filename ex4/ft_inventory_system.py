@@ -10,7 +10,10 @@ def check_input(av: list[str]) -> dict[str, int]:
         else:
             try:
                 test = int(subwords[1])
-                if subwords[0] in final_dict:
+                if test <= 0:
+                    print(f"Quantity error for {subwords[0]}: "
+                          f"quantity must be greater than 0")
+                elif subwords[0] in final_dict:
                     print(f"Redundant item '{subwords[0]}' - discarding")
                 else:
                     final_dict[subwords[0]] = test
@@ -23,6 +26,9 @@ def check_input(av: list[str]) -> dict[str, int]:
 def ft_inventory_system() -> None:
     av = sys.argv
     final_dict = check_input(av[1:])
+    if len(final_dict) == 0:
+        print("No valid items provided")
+        return
     print(f"Got inventory: {final_dict}")
     print(f"Item list: {[x for x in final_dict.keys()]}")
     total = sum(final_dict.values())

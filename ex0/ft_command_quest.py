@@ -10,7 +10,7 @@ def main() -> None:
     if ac == 1:
         print("No arguments provided!")
     else:
-        print(f"Arguments reiceved: {ac - 1}")
+        print(f"Arguments received: {ac - 1}")
         for i in range(1, ac):
             print(f"Argument {i}: {av[i]}")
     print(f"Total arguments: {ac}")
