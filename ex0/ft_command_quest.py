@@ -1,7 +1,6 @@
 import sys
 
 
-
 def main() -> None:
     ac = len(sys.argv)
     av = sys.argv

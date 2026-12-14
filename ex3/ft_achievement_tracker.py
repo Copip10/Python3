@@ -1,30 +1,34 @@
 import random
 
+
 class Player():
-    def __init__(self, name: str, achievements: set) -> None:
+    def __init__(self, name: str, achievements: set[str]) -> None:
         self.name = name
         self.achievements = achievements
 
-def gen_player_achievements(all_achievements: list) -> set:
+
+def gen_player_achievements(all_achievements: list[str]) -> set[str]:
     randamount = random.randint(1, len(all_achievements))
     return set(random.sample(all_achievements, randamount))
+
 
 def main() -> None:
 
     all_achievements = [
-    'Crafting Genius',
-    'World Savior',
-    'Master Explorer',
-    'Collector Supreme',
-    'Untouchable',
-    'Boss Slayer',
-    'Strategist',
-    'Unstoppable',
-    'Speed Runner',
-    'Survivor',
-    'Treasure Hunter',
-    'First Steps',
-    'Sharp Mind']
+        'Crafting Genius',
+        'World Savior',
+        'Master Explorer',
+        'Collector Supreme',
+        'Untouchable',
+        'Boss Slayer',
+        'Strategist',
+        'Unstoppable',
+        'Speed Runner',
+        'Survivor',
+        'Treasure Hunter',
+        'First Steps',
+        'Sharp Mind']
+    all_set = set(all_achievements)
 
     print("=== Achievement Tracker System ===\n")
 
@@ -38,20 +42,29 @@ def main() -> None:
     print(f"Player {charlie.name}: {charlie.achievements}\n")
     print(f"Player {dylan.name}: {dylan.achievements}\n")
 
-    print(f"All distinct achievements: {set(all_achievements)}\n")
+    print(f"All distinct achievements: {all_set}\n")
 
-    same_achievements = alice.achievements & bob.achievements & charlie.achievements & dylan.achievements
+    same_achievements = (alice.achievements & bob.achievements
+                         & charlie.achievements & dylan.achievements)
     print(f"Common achievements: {same_achievements}\n")
-    print(f"Only {alice.name} has: {alice.achievements - (bob.achievements | charlie.achievements | dylan.achievements)}")
-    print(f"Only {bob.name} has: {bob.achievements - (alice.achievements | charlie.achievements | dylan.achievements)}")
-    print(f"Only {charlie.name} has: {charlie.achievements - (alice.achievements | bob.achievements | dylan.achievements)}")
-    print(f"Only {dylan.name} has: {dylan.achievements - (alice.achievements | charlie.achievements | bob.achievements)}\n")
 
+    only_alice = alice.achievements - (
+        bob.achievements | charlie.achievements | dylan.achievements)
+    only_bob = bob.achievements - (
+        alice.achievements | charlie.achievements | dylan.achievements)
+    only_charlie = charlie.achievements - (
+        alice.achievements | bob.achievements | dylan.achievements)
+    only_dylan = dylan.achievements - (
+        alice.achievements | charlie.achievements | bob.achievements)
+    print(f"Only {alice.name} has: {only_alice}")
+    print(f"Only {bob.name} has: {only_bob}")
+    print(f"Only {charlie.name} has: {only_charlie}")
+    print(f"Only {dylan.name} has: {only_dylan}\n")
 
-    print(f"{alice.name} is missing: {set(all_achievements) - alice.achievements}\n")
-    print(f"{bob.name} is missing: {set(all_achievements) - bob.achievements}\n")
-    print(f"{charlie.name} is missing: {set(all_achievements) - charlie.achievements}\n")
-    print(f"{dylan.name} is missing: {set(all_achievements) - dylan.achievements}\n")
+    print(f"{alice.name} is missing: {all_set - alice.achievements}\n")
+    print(f"{bob.name} is missing: {all_set - bob.achievements}\n")
+    print(f"{charlie.name} is missing: {all_set - charlie.achievements}\n")
+    print(f"{dylan.name} is missing: {all_set - dylan.achievements}\n")
 
 
 if __name__ == "__main__":
