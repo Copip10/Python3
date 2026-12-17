@@ -4,25 +4,25 @@ import math
 def get_player_pos() -> tuple[float, float, float]:
     while True:
         inp_string = input(
-            "Enter new coordinates as floats in format 'x, y, z': ")
-        parts = inp_string.split(",")
-
-        if len(parts) != 3:
+            "Enter new coordinates as floats in format 'x,y,z': ")
+        try:
+            x, y, z = (i for i in inp_string.split(","))
+        except ValueError:
             print("Invalid syntax")
-        else:
-            try:
-                x, y, z = (float(i) for i in parts)
-                print(f"Got a first tuple: {(x, y, z)}")
-                print(f"It includes: X={x}, Y={y}, Z={z}")
-                return (x, y, z)
-            except ValueError as e:
-                print(f"Error on parameter: {e}")
+            continue
+        try:
+            fx, fy, fz = float(x), float(y), float(z)
+            return (fx, fy, fz)
+        except ValueError as e:
+            print(f"Error on parameter: {e}")
 
 
 def main() -> None:
     print("=== Game Coordinate System ===")
 
     first = get_player_pos()
+    print(f"Got a first tuple: {(first[0], first[1], first[2])}")
+    print(f"It includes: X={first[0]}, Y={first[1]}, Z={first[2]}")
     dis = round(math.sqrt((0 - first[0])**2
                           + (0 - first[1])**2
                           + (0 - first[2])**2), 4)

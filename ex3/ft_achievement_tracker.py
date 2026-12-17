@@ -42,7 +42,9 @@ def main() -> None:
     print(f"Player {charlie.name}: {charlie.achievements}\n")
     print(f"Player {dylan.name}: {dylan.achievements}\n")
 
-    print(f"All distinct achievements: {all_set}\n")
+    all_distinct = alice.achievements.union(
+        bob.achievements, charlie.achievements, dylan.achievements)
+    print(f"All distinct achievements: {all_distinct}\n")
 
     same_achievements = alice.achievements.intersection(
         bob.achievements, charlie.achievements, dylan.achievements)

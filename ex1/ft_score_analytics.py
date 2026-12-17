@@ -4,16 +4,15 @@ import sys
 def main() -> None:
     ac = len(sys.argv)
     av = sys.argv
-    i = 0
     final_score_list = []
     print("=== Player Score Analytics ===")
 
     if ac != 1:
-        for i in range(1, ac):
+        for i in av[1:]:
             try:
-                final_score_list += [int(av[i])]
+                final_score_list += [int(i)]
             except ValueError:
-                print(f"Invalid parameter: '{av[i]}'")
+                print(f"Invalid parameter: '{i}'")
 
     if len(final_score_list) != 0:
         print(f"Scores processed: {final_score_list}")
@@ -26,7 +25,7 @@ def main() -> None:
 
     else:
 
-        print("No scores provided, Usage: python3 ft_score_analytics.py "
+        print("No scores provided. Usage: python3 ft_score_analytics.py "
               "<score1> <score2> ...")
 
 

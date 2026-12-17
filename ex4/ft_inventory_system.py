@@ -6,7 +6,7 @@ def check_input(av: list[str]) -> dict[str, int]:
     for word in av:
         subwords = word.split(":")
         if len(subwords) != 2:
-            print(f"Error - invalid parameter '{subwords[0]}'")
+            print(f"Error - invalid parameter '{word}'")
         else:
             try:
                 test = int(subwords[1])
